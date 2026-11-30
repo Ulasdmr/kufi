@@ -1,0 +1,8 @@
+ID,Operation,Expected result,Actual status,Notes/evidence
+R01,Fresh clone,Repository cloned with all code,PASS,Fresh GitHub clone successful; branch week7-integration; commit 73e9360
+R02,Install dependencies,Maven resolves dependencies,PASS,Maven clean verify completed with BUILD SUCCESS on fresh checkout; local Maven cache may have been used
+R03,Configure PostgreSQL,Database ready; no credentials in Git,PASS_LOCAL,Docker PostgreSQL 16.16 healthy; host port 5433; .env ignored by Git
+R04,Run API,App starts on localhost 8080,PASS_LOCAL,Spring Boot started on port 8080; Hikari connected to PostgreSQL 16.16
+R05,Integrated workflow,14 HTTP scenarios pass,PASS_LOCAL,14/14 PASS; evidence/week-07/integration-smoke.log
+R06,Automated tests,13/13 JUnit pass on clean clone,PASS,13/13 JUnit tests passed on fresh checkout; evidence/week-07/clean-clone-junit-summary.txt
+R07,PostgreSQL concurrency,Exactly one booking accepted for 2 simultaneous requests,PASS_LOCAL,PASS; HTTP 201 and 409; exactly 1 active appointment; evidence/week-07/postgres-concurrency.log

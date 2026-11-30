@@ -1,0 +1,15 @@
+PASS W7-01 HTTP expected=200, actual=200
+PASS W7-02 HTTP expected=201, actual=201
+PASS W7-03 HTTP expected=201, actual=201
+PASS W7-04 HTTP expected=201, actual=201
+PASS W7-05 HTTP expected=201, actual=201
+PASS W7-06 HTTP expected=201, actual=201
+PASS W7-07 HTTP expected=200, actual=200
+PASS W7-08 HTTP expected=200, actual=200
+PASS W7-09 HTTP expected=201, actual=201
+PASS W7-10 HTTP expected=409, actual=409
+PASS W7-11 HTTP expected=403, actual=403
+PASS W7-12 HTTP expected=200, actual=200
+PASS W7-13 HTTP expected=201, actual=201
+PASS W7-14 HTTP expected=200, actual=200
+SUMMARY: 14 PASS, 0 FAIL. This checks local REST + configured database, not a clean clone.

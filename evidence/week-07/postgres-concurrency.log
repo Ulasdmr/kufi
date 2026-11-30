@@ -1,0 +1,3 @@
+Concurrent POST HTTP statuses: [201, 409]
+Visible active appointment count across two customers: 1
+R07 result: PASS
