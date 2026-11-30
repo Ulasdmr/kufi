@@ -11,6 +11,7 @@ public class ServiceOffering {
     protected ServiceOffering() {}
     public Long getId() { return id; }
     public String getName() { return name; }
+    public int getDurationMinutes() { return durationMinutes; }
     public BarberShop getShop() { return shop; }
     public ServiceOffering(BarberShop shop,String name,int durationMinutes,BigDecimal price) {
         this.shop=shop;this.name=name;this.durationMinutes=durationMinutes;this.price=price;

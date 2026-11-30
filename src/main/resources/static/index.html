@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kufi ile kuaför ve berber keşfet, uygun saatleri gör ve online randevu al.">
+  <meta name="theme-color" content="#172d29">
+  <meta name="referrer" content="no-referrer">
+  <title>Kufi | İyi görünmenin kolay yolu</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#/home" class="brand" aria-label="Kufi ana sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 42 42" fill="none"><path d="M12 9v24M14 23l15-14M18 19l13 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">kufi<span>.</span></span>
+      </a>
+      <nav id="main-nav" class="main-nav" aria-label="Ana menü" hidden>
+        <a href="#/discover" data-nav="discover">Salonları keşfet</a>
+        <a href="#/bookings" data-nav="bookings">Randevularım</a>
+        <a href="#/owner" data-nav="owner" id="owner-nav" hidden>İşletme paneli</a>
+      </nav>
+      <div class="header-actions">
+        <span id="user-chip" class="user-chip" hidden></span>
+        <a href="#/login" id="header-login" class="btn btn-quiet btn-sm">Giriş yap</a>
+        <a href="#/signup" id="header-signup" class="btn btn-dark btn-sm">Hesap oluştur <span aria-hidden="true">↗</span></a>
+        <button id="logout" class="btn btn-outline btn-sm" type="button" hidden>Çıkış yap</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="notice" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Public welcome / entry point -->
+    <section id="view-home" class="view" data-view="home">
+      <div class="shell landing-hero">
+        <div class="landing-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> ŞEHRİN EN İYİ BAKIM DENEYİMİ</div>
+          <h1>Tarzın hazır.<br><em>Sıran belli.</em></h1>
+          <p class="lead">Sana uygun kuaförü keşfet, fiyatları karşılaştır, sevdiğin uzmanı seç ve saniyeler içinde randevunu oluştur.</p>
+          <div class="landing-cta">
+            <a href="#/signup" class="btn btn-primary btn-lg">Ücretsiz hesap oluştur <span aria-hidden="true">↗</span></a>
+            <a href="#/login" class="btn btn-light btn-lg">Zaten hesabım var</a>
+          </div>
+          <div class="hero-caption"><span class="line"></span> Randevu almak hiç bu kadar kolay olmamıştı.</div>
+        </div>
+        <div class="hero-visual" aria-label="Kufi rezervasyon deneyiminin grafiksel tanıtımı">
+          <div class="hero-halo"></div>
+          <div class="hero-visual-frame">
+            <div class="visual-watermark">K</div>
+            <span class="visual-corner visual-corner-top">THE NEW WAY TO BOOK</span>
+            <svg class="scissor-art" viewBox="0 0 250 280" fill="none" aria-hidden="true">
+              <circle cx="76" cy="204" r="32" stroke="currentColor" stroke-width="8"/>
+              <circle cx="171" cy="204" r="32" stroke="currentColor" stroke-width="8"/>
+              <path d="M97 185 197 47M152 185 62 43" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+              <path d="m62 43 14-12m121 16 9-16" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="126" cy="146" r="7" fill="currentColor"/>
+            </svg>
+            <span class="visual-corner visual-corner-bottom">EVERY DETAIL COUNTS — 2026</span>
+          </div>
+          <div class="floating-date"><span class="floating-date-icon">✓</span><span><strong>Randevun onaylandı</strong><small>Bir sonraki iyi gününe hazırsın.</small></span></div>
+          <div class="floating-side-note">DISCOVER <span>·</span> BOOK <span>·</span> ENJOY</div>
+        </div>
+      </div>
+      <div class="shell landing-bottom">
+        <div class="section-intro"><span class="kicker">NASIL ÇALIŞIR?</span><h2>Üç adımda <em>yeni görünüm.</em></h2></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><span class="step-icon">⌕</span><h3>Keşfet</h3><p>İsme veya ilçeye göre salonları araştır; hizmetleri ve saatleri görüntüle.</p></article>
+          <article class="step-card"><span class="step-number">02</span><span class="step-icon">◷</span><h3>Seç</h3><p>Hizmetini, uzmanını ve sana uyan müsait randevu saatini belirle.</p></article>
+          <article class="step-card"><span class="step-number">03</span><span class="step-icon">✓</span><h3>Rahatla</h3><p>Randevunu yönet; gerekirse değiştir veya iptal et. Hepsi bir yerde.</p></article>
+        </div>
+        <div class="owner-callout"><div><span class="kicker">SALON SAHİPLERİ İÇİN</span><h3>İşletmen için daha akıllı bir takvim.</h3><p>Hizmetlerini ve ekibini yönet, rezervasyonlarını tek panelden takip et.</p></div><a href="#/signup" class="btn btn-inverse">Salonumu kaydet <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+    <!-- Dedicated onboarding -->
+    <section id="view-auth" class="view" data-view="auth" hidden>
+      <div class="shell auth-layout">
+        <aside class="auth-story"><div class="auth-story-top"><span class="kicker light">KUFI CLUB</span><span>EST. 2026</span></div><div class="auth-story-art"><span class="auth-decor-one"></span><span class="auth-decor-two"></span><span class="auth-big-letter">K</span></div><div class="auth-story-bottom"><span class="eyebrow light">YOUR NEXT APPOINTMENT STARTS HERE</span><h2>Kendine vakit ayır.<br><em>Gerisini bize bırak.</em></h2><p>Şehrindeki kuaförleri, uzmanları ve gerçek müsaitlik durumlarını tek yerde keşfet.</p></div></aside>
+        <div class="auth-panel">
+          <div class="auth-mobile-brand">KUFI · YOUR STYLE, YOUR TIME</div>
+          <span id="auth-eyebrow" class="kicker">TEKRAR HOŞ GELDİN</span>
+          <h1 id="auth-title">Hesabına giriş yap.</h1>
+          <p id="auth-subtitle" class="auth-subtitle">Kaldığın yerden devam et ve randevularını yönet.</p>
+          <div class="auth-switch" role="group" aria-label="Hesap işlemi">
+            <a href="#/login" id="auth-tab-login" class="active">Giriş yap</a>
+            <a href="#/signup" id="auth-tab-signup">Kayıt ol</a>
+          </div>
+          <form id="login-form" class="form-stack auth-form">
+            <label>E-posta adresin <input type="email" name="email" placeholder="ornek@eposta.com" autocomplete="email" required maxlength="254"></label>
+            <label>Şifren <span class="input-with-action"><input type="password" name="password" placeholder="Şifreni gir" autocomplete="current-password" required><button class="password-toggle" type="button" aria-label="Şifreyi göster" data-password-toggle>Göster</button></span></label>
+            <button class="btn btn-primary btn-block" type="submit">Giriş yap <span aria-hidden="true">→</span></button>
+            <p class="form-help">Henüz hesabın yok mu? <a href="#/signup">Ücretsiz kayıt ol</a></p>
+          </form>
+          <form id="register-form" class="form-stack auth-form" hidden>
+            <label>Hesap türü</label>
+            <div class="role-picker" role="radiogroup" aria-label="Hesap türü">
+              <label class="role-choice selected"><input type="radio" name="role" value="CUSTOMER" checked><strong>✦ Müşteriyim</strong><small>Salon keşfet ve randevu al</small></label>
+              <label class="role-choice"><input type="radio" name="role" value="BARBER"><strong>▦ Salon sahibiyim</strong><small>İşletmeni ve ekibini yönet</small></label>
+            </div>
+            <label>E-posta adresin <input type="email" name="email" placeholder="ornek@eposta.com" autocomplete="email" required maxlength="254"></label>
+            <label>Telefon numaran <input type="tel" name="phone" placeholder="05XX XXX XX XX" autocomplete="tel" required maxlength="30"></label>
+            <label>Şifre oluştur <span class="input-with-action"><input type="password" name="password" placeholder="En az 8 karakter" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" aria-label="Şifreyi göster" data-password-toggle>Göster</button></span></label>
+            <label>Şifreyi tekrar gir <input type="password" name="passwordConfirm" placeholder="Şifreni tekrar gir" autocomplete="new-password" minlength="8" required></label>
+            <button class="btn btn-primary btn-block" type="submit">Hesabımı oluştur <span aria-hidden="true">→</span></button>
+            <p class="form-help">Hesabın var mı? <a href="#/login">Giriş yap</a></p>
+          </form>
+          <div class="auth-trust"><span class="trust-dot">✓</span> Kayıt ve giriş işlemleri sunucuda doğrulanır. <span class="auth-separator">·</span> Kredi kartı gerekmez.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logged-in customer discovery -->
+    <section id="view-discover" class="view shell page-space" data-view="discover" hidden>
+      <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> KUFI / KEŞFET</div><h1>Yeni favori <em>salonun.</em></h1><p>Tarzına ve takvimine uyan salonu bul.</p></div><div class="heading-aside"><span class="heading-stamp">LOCAL<br>STUDIOS</span><span class="heading-small">Keşfetmeye hazır mısın?</span></div></div>
+      <div class="discover-layout">
+        <aside class="filters-panel"><div class="filter-top"><span class="kicker">ARAMA KRİTERLERİ</span><span class="filter-icon">⌕</span></div><form id="search-form" class="form-stack"><label>Salon adı <input id="search-name" placeholder="Salon veya işletme adı" autocomplete="off"></label><label>İlçe <input id="search-district" placeholder="Örn. Güngören" autocomplete="address-level2"></label><button type="submit" class="btn btn-primary btn-block">Salonları ara →</button><button id="reset-search" class="btn btn-quiet btn-block" type="button">Filtreleri temizle</button></form><div class="filter-helper"><span>✧</span><p>Hizmet ve personel seçeneklerini salon detayında inceleyebilirsin.</p></div></aside>
+        <div class="discover-results"><div class="results-toolbar"><div><span class="kicker">KEŞİF LİSTESİ</span><h2>Salonlar <span id="result-count" class="muted-count"></span></h2></div><label class="sort-label">Sırala <select id="shop-sort"><option value="name">İsme göre</option><option value="district">İlçeye göre</option></select></label></div><div id="shop-list" class="salon-grid" aria-live="polite"></div></div>
+      </div>
+    </section>
+
+    <!-- Salon detail and appointment wizard -->
+    <section id="view-salon" class="view shell page-space" data-view="salon" hidden>
+      <div class="breadcrumbs"><a href="#/discover">Salonları keşfet</a><span aria-hidden="true">/</span><span id="breadcrumb-salon">Salon detayı</span></div>
+      <div class="salon-hero"><div class="salon-hero-copy"><span class="kicker light">KUFI PARTNER STUDIO</span><h1 id="selected-shop-title">Salon</h1><div id="shop-description" class="salon-hero-detail"></div></div><div class="salon-hero-monogram" aria-hidden="true">K</div></div>
+      <div class="salon-layout"><div class="salon-information"><div class="content-block"><div class="content-heading"><span class="kicker">01 / HİZMETLER</span><h2>Bir hizmet seç.</h2></div><div id="service-list" class="choice-list"></div></div><div class="content-block"><div class="content-heading"><span class="kicker">SALON YORUMLARI</span><h2>Ziyaretçi deneyimleri</h2></div><div id="review-list" class="review-list"></div></div></div>
+      <aside class="booking-panel"><div class="booking-header"><span class="kicker">02 / RANDEVU OLUŞTUR</span><h2>Sana uygun <em>zamanı</em> bul.</h2><p>Hizmet, uzman ve tarih seç; boş saatleri anında gör.</p></div><div class="progress-steps"><span class="done">Hizmet</span><span>Uzman</span><span>Tarih & saat</span></div><form id="slot-form" class="form-stack"><label>Hizmet <select id="slot-service" required></select></label><label>Uzman <select id="slot-staff" required></select></label><label>Randevu tarihi <input type="date" id="slot-date" required></label><button class="btn btn-outline btn-block" type="submit">Uygun saatleri göster <span aria-hidden="true">↓</span></button></form><div class="slot-header"><strong>Müsait saatler</strong><span id="slot-hint">Önce bilgilerini seç</span></div><div id="slot-list" class="slots" aria-live="polite"></div><div id="booking-summary" class="booking-summary" hidden><span class="kicker">SEÇİMİN</span><strong id="selected-slot-summary"></strong><button id="confirm-booking" type="button" class="btn btn-primary btn-block">Randevuyu onayla →</button></div><div class="booking-footnote"><span>ⓘ</span> Randevu onaylandıktan sonra “Randevularım” bölümünden yönetebilirsin.</div></aside></div>
+    </section>
+
+    <!-- Customer and barber history -->
+    <section id="view-bookings" class="view shell page-space" data-view="bookings" hidden>
+      <div class="page-heading compact"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HESABIM / RANDEVULAR</div><h1>Randevularım<span class="title-dot">.</span></h1><p>Yaklaşan ziyaretlerini görüntüle, tarih değiştir veya iptal et.</p></div><button type="button" id="reload-my" class="btn btn-outline">↻ Yenile</button></div>
+      <div class="booking-stats"><div class="stat-box"><span>TOPLAM</span><strong id="stat-total">—</strong></div><div class="stat-box"><span>YAKLAŞAN</span><strong id="stat-upcoming">—</strong></div><div class="stat-box"><span>İPTAL EDİLEN</span><strong id="stat-cancelled">—</strong></div></div>
+      <div class="bookings-toolbar"><div class="segmented-tabs" role="group" aria-label="Randevu filtresi"><button data-booking-filter="upcoming" class="active" type="button">Yaklaşan</button><button data-booking-filter="all" type="button">Tümü</button><button data-booking-filter="history" type="button">Geçmiş / İptal</button></div><a href="#/discover" class="text-link">+ Yeni randevu al</a></div>
+      <div id="my-list" class="appointment-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Barber dashboard -->
+    <section id="view-owner" class="view shell page-space" data-view="owner" hidden>
+      <div class="page-heading compact"><div><div class="eyebrow"><span class="eyebrow-dot"></span> KUFI FOR BUSINESS</div><h1>Salon yönetimi<span class="title-dot">.</span></h1><p>İşletmeni, ekibini ve hizmetlerini tek bir yerden yönet.</p></div><a href="#/bookings" class="btn btn-outline">Randevuları görüntüle ↗</a></div>
+      <div class="owner-stats"><div class="stat-box"><span>SALONLARIM</span><strong id="owner-shop-count">—</strong></div><div class="stat-box"><span>SEÇİLİ SALONDA EKİP</span><strong id="owner-staff-count">—</strong></div><div class="stat-box"><span>SEÇİLİ SALONDA HİZMET</span><strong id="owner-service-count">—</strong></div></div>
+      <div class="owner-layout"><div class="owner-main"><div class="content-block elevated"><div class="content-heading"><span class="kicker">İŞLETMELERİM</span><h2>Salonunu seç.</h2></div><div id="owned-shop-list" class="owned-shop-list"></div></div><div id="owner-manage" class="content-block elevated" hidden><div class="content-heading"><span class="kicker">SEÇİLİ SALON</span><h2 id="owner-selected-name">Salon</h2></div><div class="owner-subgrid"><div><h3>Ekibin</h3><div id="owner-staff-list" class="manage-list"></div><form id="add-staff-form" class="form-stack inner-form"><label>Yeni uzman adı <input name="name" maxlength="120" placeholder="Örn. Ayşe Yılmaz" required></label><button type="submit" class="btn btn-outline">+ Uzman ekle</button></form></div><div><h3>Hizmetlerin</h3><div id="owner-service-list" class="manage-list"></div><form id="add-service-form" class="form-stack inner-form"><label>Hizmet adı <input name="name" placeholder="Örn. Saç kesimi" required></label><div class="two-fields"><label>Süre (dk) <input type="number" name="durationMinutes" min="1" max="480" value="45" required></label><label>Ücret (₺) <input type="number" name="price" min="0.01" step="0.01" placeholder="450" required></label></div><button type="submit" class="btn btn-outline">+ Hizmet ekle</button></form></div></div></div></div>
+        <aside class="owner-side"><div class="content-block elevated"><div class="content-heading"><span class="kicker">YENİ İŞLETME</span><h2>Salon ekle.</h2><p>Yeni bir salon oluşturduğunda işletme paneline otomatik eklenir.</p></div><form id="create-shop-form" class="form-stack"><label>Salon adı <input name="name" placeholder="Örn. Kufi Studio" required></label><div class="two-fields"><label>Şehir <input name="city" value="İstanbul" required></label><label>İlçe <input name="district" placeholder="Örn. Beşiktaş" required></label></div><label>Adres <input name="address" placeholder="Cadde, sokak ve kapı numarası" required></label><div class="two-fields"><label>Açılış <input name="openingTime" type="time" value="09:00" required></label><label>Kapanış <input name="closingTime" type="time" value="19:00" required></label></div><button class="btn btn-primary btn-block" type="submit">Salon oluştur →</button></form></div></aside></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-inner"><div class="footer-brand"><strong>kufi<span>.</span></strong><p>İyi görünmenin kolay yolu.</p></div><div class="footer-meta"><span>DISCOVER • BOOK • FEEL GOOD</span><span>© 2026 Kufi · Yazılım Mühendisliği Bitirme Projesi</span></div></div></footer>
+</body>
+</html>

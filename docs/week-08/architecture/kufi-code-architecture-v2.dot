@@ -1,0 +1,22 @@
+digraph Kufi {
+ graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.35",ranksep="0.55",fontname="DejaVu Sans",labelloc=t,label="KUFI | Week 8 code-aligned architecture (UI V2)",fontsize=18,fontcolor="#183044"];
+ node [shape=box,style="rounded,filled",fillcolor="#F0F5F6",color="#4D7381",fontname="DejaVu Sans",fontsize=11,margin="0.17,0.12"];
+ edge [color="#547B89",arrowsize=0.75,penwidth=1.35,fontname="DejaVu Sans",fontsize=9];
+ browser[label="Responsive web client\nHTML + CSS + JavaScript\nregistration / login / discovery / booking / owner",fillcolor="#E9F0FD",color="#526DA4"];
+ subgraph cluster_spring {label="Spring Boot 3.5.5 / Java 17 target";style="rounded";color="#C9D7D8";fontname="DejaVu Sans";
+ auth[label="AuthController\nregister / login"];
+ security[label="JWTAuthenticationFilter\nSpring Security / roles",fillcolor="#FFF5E5",color="#B58A53"];
+ shops[label="ShopController\nname + district search\nservices / staff / owner-only mine"];
+ availability[label="AvailabilityController\nGET /slots by staff & date"];
+ appointments[label="AppointmentController\nbook / my / cancel / reschedule"];
+ reviews[label="ReviewController\ncreate after visit / public list"];
+ logic[label="AppointmentService + SlotCalculator\ntime rules / shop-row lock / staff conflicts",fillcolor="#E4F2E8",color="#5A8A70"];
+ jpa[label="JPA Repositories\nshops / services / staff / users / appointments / reviews"];
+ }
+ db[label="PostgreSQL 16 (Docker)\nlocal host port 5433 / container 5432",fillcolor="#FFF3E8",color="#B67B4D"];
+ tests[label="JUnit 5 + MockMvc\nH2 test database (27/27)",fillcolor="#F4EEFF",color="#8571A9"];
+ browser->security[label="HTTPS/localhost HTTP"];
+ security->auth;security->shops;security->availability;security->appointments;security->reviews;
+ shops->jpa;auth->jpa;availability->logic;appointments->logic;reviews->jpa;logic->jpa;jpa->db;
+ tests->security[style=dashed,label="test scope"];
+}

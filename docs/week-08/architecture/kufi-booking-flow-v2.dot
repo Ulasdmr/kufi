@@ -1,0 +1,18 @@
+digraph Booking {
+ graph [rankdir=TB,bgcolor="white",pad="0.20",nodesep="0.26",ranksep="0.38",fontname="DejaVu Sans",labelloc=t,label="KUFI | Booking workflow / verified & planned boundaries",fontsize=17,fontcolor="#183044"];
+ node [shape=box,style="rounded,filled",fillcolor="#F0F5F6",color="#4D7381",fontname="DejaVu Sans",fontsize=10.5,margin="0.15,0.10"];
+ edge [color="#547B89",arrowsize=0.7,penwidth=1.3,fontname="DejaVu Sans",fontsize=9];
+ a[label="Register account -> separate login (JWT)"];
+ b[label="Search salons by name and/or district"];
+ c[label="View services + staff, choose date"];
+ d[label="GET available slots (15-minute start grid)"];
+ e[label="POST /appointments with staffId"];
+ f[label="Lock salon row (PESSIMISTIC_WRITE)
+validate service, time and staff availability"];
+ g[shape=diamond,label="Valid & no staff conflict?",fillcolor="#FFF6E8",color="#A67B4A"];
+ h[label="201 CREATED / one active appointment",fillcolor="#E6F6EA",color="#59986C"];
+ i[label="400 invalid / 409 overlap",fillcolor="#FBECEB",color="#B57171"];
+ j[label="My appointments / reschedule / cancel"];
+ k[label="Review after appointment end (not attendance verified)"];
+ a->b->c->d->e->f->g;g->h[label="yes"];g->i[label="no"];h->j->k;
+}

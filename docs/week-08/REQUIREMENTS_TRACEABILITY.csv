@@ -1,0 +1,12 @@
+Requirement ID,Requirement,Implemented module,Verification evidence,Status
+FR-01,Role-based registration and separate login,AuthController; SecurityConfig; UI V2,27-case JUnit suite; UI walk-through reported,PASS / LOCAL
+FR-02,Shop/service catalog and owner management,ShopController; ServiceOfferingRepository; /shops/mine,Week 8 HTTP create-shop/service; W8_10 owner-only test,PASS / LOCAL
+FR-03,Search shops by name and district,ShopController; BarberShopRepository,Week 8 HTTP search-name and combined filter,PASS / LOCAL
+FR-04,Staff and available start times,StaffMember; AvailabilityController; SlotCalculator,Week 8 HTTP staff/slots; JUnit SlotCalculatorTest,PARTIAL: no per-staff shifts or leave
+FR-05,Book/cancel/reschedule without same-staff overlap,AppointmentController; AppointmentService; locking repo,Week 8 HTTP 201/409/403/200; JUnit regression,PASS / LOCAL
+FR-06,After-visit rating and text review,ReviewController; ReviewRepository,Week 8 HTTP forbids future review; JUnit review case,PARTIAL: no attendance verification
+FR-UI,Layered customer and owner browser flows,static/index.html; app.js; styles.css; /shops/mine,27 JUnit; student reports browser flow successful,PASS / MANUAL scope
+NFR-01,Load / latency targets,scripts/week8_load_benchmark.py,Script exists but representative dataset and p95 not verified,NOT TESTED
+NFR-02,Security and access controls,SecurityConfig; JWT; BCrypt,JUnit owner restriction; HTTP 403; no penetration test,PARTIAL
+NFR-03,Concurrency correctness,PESSIMISTIC_WRITE shop lock; staff overlap queries,"Week 7 PG [201,409]; Week 8 HTTP collision behavior",PARTIAL: load/stress not verified
+NFR-04,Production operability,Docker Compose; .env.example; Spring Boot,Local Mac Docker/PostgreSQL verified; no deployment,PARTIAL

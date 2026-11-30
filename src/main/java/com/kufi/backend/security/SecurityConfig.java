@@ -22,11 +22,18 @@ public class SecurityConfig {
         http.csrf(csrf->csrf.disable()).httpBasic(b->b.disable()).formLogin(f->f.disable())
             .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a->a
+                .requestMatchers(HttpMethod.GET, "/", "/index.html", "/styles.css", "/app.js", "/favicon.ico").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/v1/shops", "/api/v1/shops/*/services").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/v1/shops", "/api/v1/shops/*/services").hasRole("BARBER")
-                .requestMatchers(HttpMethod.POST, "/api/v1/appointments").hasRole("CUSTOMER")
-                .requestMatchers(HttpMethod.PATCH, "/api/v1/appointments/*/cancel").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/shops/mine").hasRole("BARBER")
+                .requestMatchers(HttpMethod.GET, "/api/v1/shops", "/api/v1/shops/*/services", "/api/v1/shops/*/staff",
+                        "/api/v1/shops/*/slots", "/api/v1/shops/*/reviews").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/v1/shops", "/api/v1/shops/*/services", "/api/v1/shops/*/staff")
+                        .hasRole("BARBER")
+                .requestMatchers(HttpMethod.PATCH, "/api/v1/shops/*/staff/*").hasRole("BARBER")
+                .requestMatchers(HttpMethod.POST, "/api/v1/appointments", "/api/v1/appointments/*/review")
+                        .hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.PATCH, "/api/v1/appointments/*/cancel", "/api/v1/appointments/*/reschedule")
+                        .authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/v1/appointments/my", "/api/v1/users/me").authenticated()
                 .anyRequest().denyAll())
             .exceptionHandling(e->e
