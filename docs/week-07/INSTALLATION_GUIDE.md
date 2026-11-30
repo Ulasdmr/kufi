@@ -57,7 +57,7 @@ The script uses fresh, random test accounts without exposing passwords or tokens
 |---|---|
 | no pom.xml | Wrong directory; cd into repo root |
 | connection refused 8080 | API server not running |
-| 5432 port in use | Another Postgres container/installation |
+| 5433 port in use | Another Postgres container/installation |
 | failed DB password | Recheck .env, Compose and roles |
 | JWT secret missing | Source .env before Maven start |
 | 401/403 on protected requests | Check JWT and user role |
